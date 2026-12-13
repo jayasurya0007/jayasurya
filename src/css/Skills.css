@@ -32,6 +32,10 @@
   gap: 1.25rem;
 }
 
+.skills-grid > * {
+  min-width: 0;
+}
+
 .skill-panel {
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -141,5 +145,18 @@
 @media (max-width: 560px) {
   .skills-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .skill-filter-btn {
+    padding: 7px 10px;
+  }
+
+  .skill-panel {
+    padding: 1.1rem;
+  }
+
+  .skill-chip {
+    padding: 6px 9px;
   }
 }

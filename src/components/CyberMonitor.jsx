@@ -165,7 +165,8 @@ const CyberMonitor = ({ glitchPulse = 0, onSignalPing }) => {
       drawGridBackdrop();
       const cx = width * 0.5;
       const cy = height * 0.5;
-      const radius = Math.min(width, height) * 0.37;
+      const isCompact = width < 380;
+      const radius = Math.min(width, height) * (isCompact ? 0.33 : 0.37);
 
       // Radar rings
       ctx.strokeStyle = 'rgba(0, 255, 102, 0.14)';
@@ -239,7 +240,9 @@ const CyberMonitor = ({ glitchPulse = 0, onSignalPing }) => {
       }
 
       // Nodes & labels
-      ctx.font = '600 10px "JetBrains Mono", monospace';
+      ctx.font = isCompact
+        ? '600 9px "JetBrains Mono", monospace'
+        : '600 10px "JetBrains Mono", monospace';
       for (const pt of projected) {
         const size = pt.core ? 6 : 4;
         if (pt.core) {

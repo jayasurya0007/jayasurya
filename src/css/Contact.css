@@ -8,6 +8,10 @@
   gap: 2rem;
 }
 
+.contact-grid > * {
+  min-width: 0;
+}
+
 .contact-panel {
   background: var(--bg-panel);
   border: 1px solid var(--border);
@@ -127,5 +131,34 @@ textarea.hack-input {
 @media (max-width: 920px) {
   .contact-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .contact-panel {
+    padding: 1.25rem;
+  }
+
+  .copy-line {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .copy-btn {
+    padding: 4px 9px;
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+
+  /* 16px prevents automatic zoom on iOS Safari input focus */
+  .hack-input {
+    font-size: 16px;
+    padding: 0.85rem;
   }
 }

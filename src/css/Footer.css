@@ -63,3 +63,22 @@
 .foot-top-btn:hover {
   border-color: var(--phosphor);
 }
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 1.75rem 0;
+  }
+
+  .foot-nav {
+    gap: 0.85rem 1.1rem;
+  }
+
+  .foot-nav a {
+    display: inline-block;
+    padding: 3px 0;
+  }
+
+  .foot-top-btn {
+    padding: 6px 12px;
+  }
+}

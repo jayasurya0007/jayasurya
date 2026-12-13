@@ -55,6 +55,7 @@ body::before {
 
 .app {
   min-height: 100vh;
+  overflow-x: clip;
   background-image:
     linear-gradient(to right, rgba(27, 34, 42, 0.35) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(27, 34, 42, 0.35) 1px, transparent 1px);
@@ -250,6 +251,24 @@ body::before {
 @media (max-width: 920px) {
   .wrap {
     padding: 0 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 1rem;
+  }
+
+  .sec {
+    padding: 2.75rem 0;
+  }
+
+  .sec-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .sec-title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
   }
 }
 

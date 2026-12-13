@@ -135,8 +135,32 @@
 }
 
 @media (max-width: 640px) {
+  .timeline-trace {
+    padding-left: 1rem;
+  }
+
+  .timeline-node {
+    left: -1.35rem;
+    top: 1.4rem;
+    width: 10px;
+    height: 10px;
+  }
+
+  .exp-card {
+    padding: 1.25rem;
+  }
+
+  .exp-header h3 {
+    font-size: 1.55rem;
+  }
+
   .blog-strip {
     flex-direction: column;
     align-items: flex-start;
+    padding: 1rem 1.15rem;
+  }
+
+  .blog-drawer {
+    padding: 0.9rem 1.15rem 1.1rem;
   }
 }
