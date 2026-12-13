@@ -1,7 +1,7 @@
 import { SitemapStream, streamToPromise } from "sitemap";
 import { createWriteStream } from 'fs';
 
-const sitemap = new SitemapStream({ hostname: 'https://jayasuryar.xyz' });
+const sitemap = new SitemapStream({ hostname: 'https://rjsurya.tech' });
 
 const pages = ['/',]; // update with your pages
 
