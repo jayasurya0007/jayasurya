@@ -2,14 +2,12 @@ import '../css/Skills.css';
 
 const SKILL_GROUPS = [
   {
-    index: '01',
-    label: 'Frontend Development',
-    items: ['ReactJS', 'HTML/CSS', 'Bootstrap', 'JavaScript', 'TypeScript'],
+    category: '// Frontend Development',
+    skills: ['ReactJS', 'HTML/CSS', 'Bootstrap', 'JavaScript'],
   },
   {
-    index: '02',
-    label: 'Backend Development',
-    items: [
+    category: '// Backend Development',
+    skills: [
       'Node.js',
       'Express.js',
       'MongoDB',
@@ -21,35 +19,34 @@ const SKILL_GROUPS = [
     ],
   },
   {
-    index: '03',
-    label: 'Blockchain',
-    items: ['Solidity', 'Ethers.js', 'Hardhat'],
+    category: '// Blockchain',
+    skills: ['Solidity', 'Ethers.js'],
   },
   {
-    index: '04',
-    label: 'Tools & Platforms',
-    items: ['Git', 'GitHub', 'AWS', 'Figma'],
+    category: '// Tools & Platforms',
+    skills: ['Git', 'GitHub', 'AWS', 'Figma'],
   },
 ];
 
 const Skills = () => {
   return (
-    <div className="light-band scanlines">
-      <div className="container">
-        <div className="band-head-light">
-          <h2 className="band-title">Technical Skills</h2>
-          <span className="band-note">03 / STACK</span>
+    <div className="sec">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-title glitch-text" data-glitch="Technical Skills">
+            Technical Skills
+          </h2>
+          <span className="sec-cmd">$ env --list-capabilities</span>
         </div>
 
         <div className="skills-grid">
           {SKILL_GROUPS.map((group) => (
-            <div className="skill-group" key={group.index}>
-              <div className="skill-num">{group.index}</div>
-              <h3 className="skill-label">{group.label}</h3>
-              <div className="skill-list">
-                {group.items.map((item) => (
-                  <span className="skill-item" key={item}>
-                    {item}
+            <div className="skill-panel" key={group.category}>
+              <h3 className="skill-cat-title">{group.category}</h3>
+              <div className="skill-chips">
+                {group.skills.map((skill) => (
+                  <span className="skill-chip" key={skill}>
+                    {skill}
                   </span>
                 ))}
               </div>

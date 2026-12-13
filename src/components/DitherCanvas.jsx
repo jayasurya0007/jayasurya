@@ -1,133 +1,108 @@
 import { useEffect, useRef } from 'react';
 
-const W = 200;
-const H = 150;
-
-const VERTS = [
-  [-1, -1, -1],
-  [1, -1, -1],
-  [1, 1, -1],
-  [-1, 1, -1],
-  [-1, -1, 1],
-  [1, -1, 1],
-  [1, 1, 1],
-  [-1, 1, 1],
-];
-
-const EDGES = [
-  [0, 1],
-  [1, 2],
-  [2, 3],
-  [3, 0],
-  [4, 5],
-  [5, 6],
-  [6, 7],
-  [7, 4],
-  [0, 4],
-  [1, 5],
-  [2, 6],
-  [3, 7],
-];
-
-function project([x, y, z], ax, ay, scale) {
-  const cosY = Math.cos(ay);
-  const sinY = Math.sin(ay);
-  const x1 = x * cosY - z * sinY;
-  const z1 = z * cosY + x * sinY;
-
-  const cosX = Math.cos(ax);
-  const sinX = Math.sin(ax);
-  const y2 = y * cosX - z1 * sinX;
-  const z2 = z1 * cosX + y * sinX;
-
-  const fov = 3.2 / (3.8 - z2);
-  return [W / 2 + x1 * scale * fov, H / 2 + y2 * scale * fov];
-}
+const W = 256;
+const H = 192;
+const HEX_CHARS = '0123456789ABCDEF#@$*';
+const COLS = 32;
+const COL_WIDTH = W / COLS;
 
 /**
- * Calm rotating 3D tesseract (nested cube) on a 200x150 pixelated canvas.
+ * Hacker hex & RGB-glitch signal stream canvas.
+ * Clicking the viewport or invoking `onTriggerGlitch` injects a horizontal slice tear.
  */
-const DitherCanvas = () => {
+const DitherCanvas = ({ glitchPulse, onTriggerGlitch }) => {
   const canvasRef = useRef(null);
+  const glitchIntensityRef = useRef(0);
+
+  useEffect(() => {
+    if (glitchPulse > 0) {
+      glitchIntensityRef.current = 1;
+    }
+  }, [glitchPulse]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return;
 
     canvas.width = W;
     canvas.height = H;
 
-    let t = 0;
+    const drops = Array.from({ length: COLS }, () => Math.random() * 24);
     let rafId = 0;
 
-    const draw = () => {
-      ctx.fillStyle = '#090b0d';
+    const drawHackStream = () => {
+      ctx.fillStyle = 'rgba(5, 6, 8, 0.24)';
       ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = '#1e252c';
-      for (let y = 4; y < H; y += 6) {
-        for (let x = 4; x < W; x += 6) {
-          ctx.fillRect(x, y, 1, 1);
+      ctx.font = '8px "JetBrains Mono", monospace';
+
+      for (let i = 0; i < COLS; i++) {
+        const ch = HEX_CHARS[Math.floor(Math.random() * HEX_CHARS.length)];
+        const x = i * COL_WIDTH + 2;
+        const y = drops[i] * 8;
+
+        const roll = Math.random();
+        if (roll > 0.96) {
+          ctx.fillStyle = '#ff2a55';
+        } else if (roll > 0.91) {
+          ctx.fillStyle = '#00e5ff';
+        } else {
+          ctx.fillStyle = '#00ff66';
         }
+
+        ctx.fillText(ch, x, y);
+
+        if (y > H && Math.random() > 0.965) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.45 + (i % 3) * 0.15;
       }
 
-      const outerPts = VERTS.map((v) => project(v, t * 0.6, t, 34));
-      const innerPts = VERTS.map((v) => project(v, -t * 0.8, t * 1.2, 16));
-
-      ctx.strokeStyle = '#334155';
-      ctx.lineWidth = 1;
-      for (let i = 0; i < 8; i++) {
-        ctx.beginPath();
-        ctx.moveTo(outerPts[i][0], outerPts[i][1]);
-        ctx.lineTo(innerPts[i][0], innerPts[i][1]);
-        ctx.stroke();
+      if (glitchIntensityRef.current > 0.05 || Math.random() > 0.975) {
+        const sliceY = Math.floor(Math.random() * (H - 14));
+        const sliceH = Math.floor(4 + Math.random() * 10);
+        const shiftX = Math.floor((Math.random() - 0.5) * 26);
+        const sliceData = ctx.getImageData(0, sliceY, W, sliceH);
+        ctx.clearRect(0, sliceY, W, sliceH);
+        ctx.putImageData(sliceData, shiftX, sliceY);
+        glitchIntensityRef.current *= 0.85;
       }
 
-      ctx.strokeStyle = '#eef2f6';
-      ctx.lineWidth = 1.5;
-      for (const [a, b] of EDGES) {
-        ctx.beginPath();
-        ctx.moveTo(outerPts[a][0], outerPts[a][1]);
-        ctx.lineTo(outerPts[b][0], outerPts[b][1]);
-        ctx.stroke();
-      }
-
-      ctx.strokeStyle = '#00f5a0';
-      ctx.lineWidth = 1.5;
-      for (const [a, b] of EDGES) {
-        ctx.beginPath();
-        ctx.moveTo(innerPts[a][0], innerPts[a][1]);
-        ctx.lineTo(innerPts[b][0], innerPts[b][1]);
-        ctx.stroke();
-      }
-
-      ctx.fillStyle = '#eef2f6';
-      for (const [px, py] of outerPts) {
-        ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
-      }
-
-      t += 0.015;
-      rafId = window.requestAnimationFrame(draw);
+      rafId = window.requestAnimationFrame(drawHackStream);
     };
 
-    rafId = window.requestAnimationFrame(draw);
+    rafId = window.requestAnimationFrame(drawHackStream);
     return () => window.cancelAnimationFrame(rafId);
   }, []);
 
   return (
-    <div className="canvas-box">
-      <canvas
-        ref={canvasRef}
-        className="dither-canvas"
-        aria-label="Rotating 3D tesseract wireframe"
-      />
-      <div className="h-line" aria-hidden="true" />
-      <div className="box-reticle" aria-hidden="true" />
-      <div className="canvas-tag" aria-hidden="true">
-        SYS.01 // FULL STACK &amp; WEB3
+    <div className="term-monitor">
+      <div className="term-bar">
+        <span>PTY // /dev/pts/0 — HEX_STREAM</span>
+        <span className="rec">● LIVE SIGNAL</span>
+      </div>
+      <div
+        className="term-canvas-wrap"
+        role="button"
+        tabIndex={0}
+        onClick={onTriggerGlitch}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onTriggerGlitch();
+          }
+        }}
+        title="Click to inject signal glitch"
+        aria-label="Live hex signal terminal canvas. Click to trigger signal glitch."
+      >
+        <canvas ref={canvasRef} className="hack-canvas" />
+      </div>
+      <div className="term-footer">
+        <span>STATUS: INTRUSION_TESTED // OK</span>
+        <span>CLICK FRAME TO GLITCH</span>
       </div>
     </div>
   );

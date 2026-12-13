@@ -40,25 +40,17 @@ function MainContent() {
           <Home />
         </section>
 
-        <div className="dither-strip" aria-hidden="true" />
-
         <section ref={aboutRef} id="about">
           <About />
         </section>
-
-        <div className="dither-strip" aria-hidden="true" />
 
         <section ref={projectsRef} id="projects">
           <Projects />
         </section>
 
-        <div className="dither-strip" aria-hidden="true" />
-
         <section ref={skillsRef} id="skills">
           <Skills />
         </section>
-
-        <div className="dither-strip" aria-hidden="true" />
 
         <section ref={experienceRef} id="experience">
           <Experience />

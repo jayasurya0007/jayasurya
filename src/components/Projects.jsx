@@ -3,7 +3,7 @@ import '../css/Projects.css';
 const PROJECT_LIST = [
   {
     id: 1,
-    index: '01',
+    code: '[0x01]',
     category: 'AI + BLOCKCHAIN',
     title: 'Twin AI',
     description:
@@ -14,8 +14,8 @@ const PROJECT_LIST = [
   },
   {
     id: 2,
-    index: '02',
-    category: 'WEB3 / NFT',
+    code: '[0x02]',
+    category: 'NFT VERIFICATION',
     title: 'Anti-Fake',
     description:
       'Anti-Fake is a blockchain-powered platform that enables institutions to issue verifiable academic certificates as NFTs, helping to eliminate fraud and streamline certificate verification processes.',
@@ -25,8 +25,9 @@ const PROJECT_LIST = [
   },
   {
     id: 3,
-    index: '03',
-    category: 'MOBILE / REAL-TIME',
+    code: '[0x03]',
+    category: 'ALERT // EMERGENCY',
+    isAlert: true,
     title: 'RESQ – Emergency Coordination Platform 🚨',
     description:
       'A real-time disaster response app built with React Native Expo. Connects citizens, NGOs, and government agencies with AI-driven disaster prediction, geolocation-based SOS alerts, and coordinated rescue dashboards.',
@@ -36,8 +37,8 @@ const PROJECT_LIST = [
   },
   {
     id: 4,
-    index: '04',
-    category: 'STREAMING / AWS',
+    code: '[0x04]',
+    category: 'LIVE STREAM // AWS',
     title: 'StreamSyncJJ – Synchronized Live Streaming Platform',
     description:
       'A fully synchronized, encrypted live-streaming platform built for webinars, events, and broadcasts. Features real-time chat, seamless playback sync across viewers, and secure video delivery with AWS.',
@@ -58,36 +59,40 @@ const PROJECT_LIST = [
 
 const Projects = () => {
   return (
-    <div className="dark-band">
-      <div className="container">
-        <div className="band-head-dark">
-          <h2 className="band-title">My Projects</h2>
-          <span className="band-note">02 / SELECTED WORK</span>
+    <div className="sec">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-title glitch-text" data-glitch="My Projects">
+            My Projects
+          </h2>
+          <span className="sec-cmd">$ ls -la ./builds/</span>
         </div>
 
-        <div className="projects-grid">
+        <div className="proj-grid">
           {PROJECT_LIST.map((project) => (
-            <article className="card" key={project.id}>
+            <article className="proj-card" key={project.id}>
               <div>
-                <div className="card-index">
-                  <span>{project.index}</span>
-                  <span>{project.category}</span>
+                <div className="proj-meta">
+                  <span>{project.code}</span>
+                  <span className={project.isAlert ? 'tag-alert' : 'tag-live'}>
+                    {project.category}
+                  </span>
                 </div>
-                <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <div className="tags">
+                <h3 className="proj-name">{project.title}</h3>
+                <p className="proj-desc">{project.description}</p>
+                <div className="stack-tags">
                   {project.tags.map((tag) => (
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="card-links">
+              <div className="proj-links">
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
-                  View Project
+                  ./view_project →
                 </a>
                 <a href={project.github} target="_blank" rel="noopener noreferrer">
-                  Source Code
+                  ./source_code →
                 </a>
               </div>
             </article>

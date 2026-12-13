@@ -28,25 +28,24 @@ const Experience = () => {
   const [storyOpen, setStoryOpen] = useState(false);
 
   return (
-    <div className="dark-band exp-band">
-      <div className="container">
-        <div className="band-head-dark">
-          <h2 className="band-title">Work Experience</h2>
-          <span className="band-note">04 / EXPERIENCE</span>
+    <div className="sec">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-title glitch-text" data-glitch="Work Experience">
+            Work Experience
+          </h2>
+          <span className="sec-cmd">$ history | grep intern</span>
         </div>
 
         {EXPERIENCES.map((exp) => (
-          <article className="exp-box" key={exp.id}>
-            <div className="exp-top">
-              <div>
-                <h3>{exp.role}</h3>
-                <div className="exp-company">{exp.company}</div>
-              </div>
-              <div className="exp-date">{exp.duration}</div>
+          <article className="exp-card" key={exp.id}>
+            <div className="exp-header">
+              <h3>{exp.role}</h3>
+              <span className="exp-period">{exp.duration}</span>
             </div>
-
+            <div className="exp-company">{exp.company}</div>
             <p>{exp.description}</p>
-            <div className="exp-resp-heading">Key Responsibilities:</div>
+            <div className="resp-label">Key Responsibilities:</div>
             <ul>
               {exp.responsibilities.map((item) => (
                 <li key={item}>{item}</li>
@@ -55,15 +54,15 @@ const Experience = () => {
           </article>
         ))}
 
-        <div className="blog-link-wrap">
-          <div className="blog-link-row">
+        <div className="blog-strip-wrap">
+          <div className="blog-strip">
             <div>
-              <span className="blog-meta">BLOG · {FEATURED_STORY.date}</span>
-              <div>{FEATURED_STORY.title}</div>
+              <small>LOG_01 // {FEATURED_STORY.date}</small>
+              <span>{FEATURED_STORY.title}</span>
             </div>
             <button
               type="button"
-              className="blog-toggle-btn"
+              className="blog-toggle"
               onClick={() => setStoryOpen((prev) => !prev)}
               aria-expanded={storyOpen}
             >

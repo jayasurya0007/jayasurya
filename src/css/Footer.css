@@ -1,40 +1,41 @@
 .footer {
-  border-top: 2px solid var(--text-light);
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-bright);
   padding: 2.25rem 0;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-muted-light);
+  color: var(--fg-dim);
 }
 
-.foot-row {
+.foot-top {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-bottom: 1.25rem;
 }
 
-.foot-name {
+.foot-brand {
   font-family: var(--font-display);
   font-size: 2rem;
-  color: var(--text-light);
-  text-transform: uppercase;
   line-height: 1;
   margin-bottom: 0.25rem;
+  color: var(--fg-primary);
+  text-transform: uppercase;
 }
 
-.foot-links {
+.foot-nav {
   list-style: none;
   display: flex;
   gap: 1.25rem;
   flex-wrap: wrap;
 }
 
-.foot-links a {
-  color: var(--text-light);
+.foot-nav a {
+  color: var(--fg-primary);
   text-decoration: none;
 }
 
-.foot-links a:hover {
-  color: var(--accent);
+.foot-nav a:hover {
+  color: var(--phosphor);
 }

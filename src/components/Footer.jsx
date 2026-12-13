@@ -21,14 +21,14 @@ const Footer = ({ scrollToSection, sectionRefs }) => {
 
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="foot-row">
+      <div className="wrap">
+        <div className="foot-top">
           <div>
-            <div className="foot-name">Jayasurya R</div>
+            <div className="foot-brand">Jayasurya R</div>
             <div>Full Stack Developer</div>
           </div>
 
-          <ul className="foot-links">
+          <ul className="foot-nav">
             {FOOTER_LINKS.map(({ id, label }) => (
               <li key={id}>
                 <a href={`#${id}`} onClick={(e) => handleLinkClick(e, id)}>
@@ -39,7 +39,7 @@ const Footer = ({ scrollToSection, sectionRefs }) => {
           </ul>
         </div>
 
-        <div>&copy; {currentYear} jayasuryar.xyz All Rights Reserved.</div>
+        <div>&copy; {currentYear} Jayasurya R. All Rights Reserved.</div>
       </div>
     </footer>
   );

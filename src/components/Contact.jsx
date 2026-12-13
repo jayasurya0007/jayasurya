@@ -51,49 +51,51 @@ const Contact = () => {
   };
 
   return (
-    <div className="dark-band contact-band">
-      <div className="container">
-        <div className="band-head-dark">
-          <h2 className="band-title">Get In Touch</h2>
-          <span className="band-note">05 / CONTACT</span>
+    <div className="sec contact-sec">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 className="sec-title glitch-text" data-glitch="Get In Touch">
+            Get In Touch
+          </h2>
+          <span className="sec-cmd">$ ./send-message.sh</span>
         </div>
 
         <div className="contact-grid">
-          <div className="info-card">
-            <p>
+          <div className="contact-panel">
+            <div className="contact-row">
               <span>Location</span>
               Chennai, Tamilnadu
-            </p>
-            <p>
+            </div>
+            <div className="contact-row">
               <span>Email</span>
               jayasuryar849@gmail.com
-            </p>
-            <p>
+            </div>
+            <div className="contact-row">
               <span>Phone</span>
               +91 93617 57397
-            </p>
-            <p className="follow-label">
+            </div>
+            <div className="contact-row follow-row">
               <span>Follow Me</span>
-            </p>
-            <div className="socials">
-              {SOCIAL_LINKS.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {item.label}
-                </a>
-              ))}
+              <div className="social-links">
+                {SOCIAL_LINKS.map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 
-          <form className="form-box" ref={form} onSubmit={handleSubmit}>
+          <form className="hack-form" ref={form} onSubmit={handleSubmit}>
             <input
               type="text"
               name="name"
-              className="field"
+              className="hack-input"
               placeholder="Name"
               value={formData.name}
               onChange={handleChange}
@@ -102,7 +104,7 @@ const Contact = () => {
             <input
               type="email"
               name="email"
-              className="field"
+              className="hack-input"
               placeholder="Email"
               value={formData.email}
               onChange={handleChange}
@@ -111,7 +113,7 @@ const Contact = () => {
             <input
               type="text"
               name="subject"
-              className="field"
+              className="hack-input"
               placeholder="Subject"
               value={formData.subject}
               onChange={handleChange}
@@ -119,23 +121,23 @@ const Contact = () => {
             />
             <textarea
               name="message"
-              className="field"
+              className="hack-input"
               placeholder="Message"
               value={formData.message}
               onChange={handleChange}
               required
             />
-            <button type="submit" className="submit-btn" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Sending...' : 'Send Message'}
+            <button type="submit" className="btn-hack submit-hack" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Transmitting...' : 'Send Message'}
             </button>
             {status === 'success' && (
-              <div className="sent-msg" role="status">
+              <div className="ack-msg" role="status">
                 Your message has been sent successfully!
               </div>
             )}
             {status === 'error' && (
-              <div className="sent-msg error" role="alert">
-                Failed to send message. Please check EmailJS configuration or reach out via email.
+              <div className="ack-msg err" role="alert">
+                Transmission failed. Check EmailJS configuration or send directly via email.
               </div>
             )}
           </form>

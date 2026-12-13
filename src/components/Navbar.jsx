@@ -16,7 +16,7 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 900) {
+      if (window.innerWidth > 920) {
         setIsMenuOpen(false);
       }
     };
@@ -47,19 +47,11 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
   };
 
   return (
-    <nav className="navbar">
-      <div className="container nav-inner">
-        <a
-          href="#home"
-          className="nav-brand"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('home');
-          }}
-        >
-          <span className="dot" aria-hidden="true" />
-          <span>Portfolio</span>
-        </a>
+    <nav className="topbar">
+      <div className="wrap topbar-inner">
+        <span className="prompt-brand">
+          root@<span>jayasurya</span>:~#
+        </span>
 
         <button
           type="button"
@@ -73,11 +65,12 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
           <span />
         </button>
 
-        <ul className={`navbar-links ${isMenuOpen ? 'active' : ''}`}>
+        <ul className={`nav-list ${isMenuOpen ? 'active' : ''}`}>
           {NAV_ITEMS.map(({ id, label }) => (
-            <li key={id} className={activeSection === id ? 'active' : ''}>
+            <li key={id}>
               <a
                 href={`#${id}`}
+                className={activeSection === id ? 'active' : ''}
                 onClick={(e) => {
                   e.preventDefault();
                   handleNavClick(id);
