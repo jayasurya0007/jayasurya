@@ -1,111 +1,166 @@
-.experience-container {
-  padding: 5rem 2rem;
+.experience-section {
+  padding-bottom: 2.5rem;
 }
 
 .experience-timeline {
-  max-width: 1000px;
-  margin: 0 auto;
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
 
-.experience-card {
-  margin-bottom: 3rem;
+.exp-row {
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  gap: 2rem;
   padding: 2rem;
-  background: #fff;
-  border: 2px solid #000;
-  border-radius: 0;
-  transition: transform 0.3s ease;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+  transition: border-color 0.25s ease;
 }
 
-.experience-card:hover {
-  transform: translateY(-3px);
+.exp-row:hover {
+  border-color: var(--accent);
 }
 
-.experience-header {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid #000;
+.exp-code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-muted-light);
+  margin-bottom: 0.5rem;
 }
 
-.experience-header h3 {
-  font-family: 'Playfair Display', serif;
-  color: #000;
-  margin-bottom: 0.75rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+.exp-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.company-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.exp-company {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 0.45rem;
 }
 
-.company-name {
-  font-family: 'Inter', sans-serif;
-  color: #000;
-  font-size: 1.1rem;
-  font-weight: 500;
+.exp-role {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
 }
 
-.duration {
-  font-family: 'JetBrains Mono', monospace;
-  color: #000;
-  font-size: 0.9rem;
-  font-weight: 500;
+.exp-desc {
+  color: var(--text-muted-light);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 1.25rem;
 }
 
-.experience-description {
-  color: #000;
-  margin-bottom: 1.5rem;
-  line-height: 1.7;
-  font-size: 1.1rem;
+.exp-resp-title {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+  margin-bottom: 0.65rem;
 }
 
-.responsibilities h4 {
-  color: #000;
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
-  font-weight: 600;
-}
-
-.responsibilities ul {
+.exp-list {
   list-style: none;
-  padding-left: 1.5rem;
-}
-
-.responsibilities li {
-  position: relative;
-  margin-bottom: 0.75rem;
-  color: #000;
-  font-size: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--text-muted-light);
+  font-size: 14px;
   line-height: 1.6;
 }
 
-.responsibilities li::before {
-  content: '•';
-  position: absolute;
-  left: -1.5rem;
-  color: #000;
-  font-weight: bold;
+.exp-list li {
+  position: relative;
+  padding-left: 1.15rem;
 }
 
-@media (max-width: 768px) {
-  .experience-container {
-    padding: 3rem 1rem;
+.exp-list li::before {
+  content: '■';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-size: 9px;
+}
+
+.blog-dispatch {
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface);
+}
+
+.blog-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.75rem;
+  gap: 1rem;
+}
+
+.dispatch-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  display: block;
+}
+
+.dispatch-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.dispatch-toggle {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--accent);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding-bottom: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.dispatch-toggle:hover {
+  color: var(--accent);
+}
+
+.dispatch-drawer {
+  padding: 1.25rem 1.75rem 1.5rem;
+  border-top: 1px solid var(--border-dark);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-muted-light);
+}
+
+.dispatch-author {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+@media (max-width: 960px) {
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
-  
-  .company-info {
+
+  .blog-banner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
-  }
-  
-  .experience-header h3 {
-    font-size: 1.4rem;
-  }
-  
-  .company-name {
-    font-size: 1.1rem;
   }
 }

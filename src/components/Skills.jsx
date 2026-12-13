@@ -1,8 +1,5 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import '../css/Skills.css';
-import { solidityIcon } from '../assets'; 
-// Font Awesome Icons
-import { 
+import {
   faReact,
   faHtml5,
   faCss3Alt,
@@ -13,91 +10,121 @@ import {
   faGitAlt,
   faGithub,
   faAws,
-  faFigma
+  faDocker,
+  faFigma,
 } from '@fortawesome/free-brands-svg-icons';
-import { faDatabase, faCode } from '@fortawesome/free-solid-svg-icons';
+import { faDatabase, faCode, faCube } from '@fortawesome/free-solid-svg-icons';
+import { solidityIcon } from '../assets';
+import '../css/Skills.css';
+
+const SKILL_CATEGORIES = [
+  {
+    index: '01',
+    category: 'Frontend Development',
+    skills: [
+      { name: 'ReactJS', icon: faReact },
+      { name: 'Next.js', icon: faCode },
+      { name: 'JavaScript', icon: faJs },
+      { name: 'TypeScript', icon: faCode },
+      { name: 'HTML / CSS', icon: [faHtml5, faCss3Alt] },
+      { name: 'Bootstrap', icon: faBootstrap },
+    ],
+  },
+  {
+    index: '02',
+    category: 'Backend Development',
+    skills: [
+      { name: 'Node.js', icon: faNodeJs },
+      { name: 'Express.js', icon: faCode },
+      { name: 'MongoDB', icon: faDatabase },
+      { name: 'Mongoose', icon: faDatabase },
+      { name: 'PostgreSQL', icon: faDatabase },
+      { name: 'SQL', icon: faDatabase },
+      { name: 'Python', icon: faPython },
+      { name: 'REST API', icon: faCode },
+    ],
+  },
+  {
+    index: '03',
+    category: 'Blockchain & Web3',
+    skills: [
+      { name: 'Solidity', icon: solidityIcon },
+      { name: 'Ethers.js', icon: 'https://files.svgcdn.io/logos/ethers.svg' },
+      { name: 'Hardhat', icon: faCube },
+      { name: 'IPFS', icon: faCube },
+    ],
+  },
+  {
+    index: '04',
+    category: 'Tools & Platforms',
+    skills: [
+      { name: 'Git', icon: faGitAlt },
+      { name: 'GitHub', icon: faGithub },
+      { name: 'AWS', icon: faAws },
+      { name: 'Docker', icon: faDocker },
+      { name: 'Figma', icon: faFigma },
+    ],
+  },
+];
+
+const renderSkillIcon = (skill) => {
+  if (typeof skill.icon === 'string') {
+    return (
+      <img
+        src={skill.icon}
+        alt=""
+        className="skill-img-icon"
+        aria-hidden="true"
+        onError={(e) => {
+          e.currentTarget.style.display = 'none';
+        }}
+      />
+    );
+  }
+
+  if (Array.isArray(skill.icon)) {
+    return (
+      <span className="combined-icons" aria-hidden="true">
+        {skill.icon.map((icon, i) => (
+          <FontAwesomeIcon key={i} icon={icon} />
+        ))}
+      </span>
+    );
+  }
+
+  return <FontAwesomeIcon icon={skill.icon} aria-hidden="true" />;
+};
 
 const Skills = () => {
-  const skillCategories = [
-    {
-      category: "Frontend Development",
-      skills: [
-        { name: "ReactJS", icon: faReact },
-        { name: "HTML/CSS", icon: [faHtml5, faCss3Alt] },
-        { name: "Bootstrap", icon: faBootstrap },
-        { name: "JavaScript", icon: faJs }
-      ]
-    },
-    {
-      category: "Backend Development",
-      skills: [
-        { name: "Node.js", icon: faNodeJs },
-        { name: "Express.js", icon: faCode },
-        { name: "MongoDB", icon: faDatabase },
-        { name: "Mongoose", icon: faDatabase },
-        { name: "SQL", icon: faDatabase },
-        { name: "Python", icon: faPython },
-        { name: "PostgreSQL", icon: faDatabase },
-        { name: "REST API", icon: faCode }
-      ]
-    },
-    {
-      category: "Blockchain",
-      skills: [
-        { name: "Solidity", icon: solidityIcon },
-        { name: "Ethers.js", icon: "https://files.svgcdn.io/logos/ethers.svg" }
-      ]
-    },
-    {
-      category: "Tools & Platforms",
-      skills: [
-        { name: "Git", icon: faGitAlt },
-        { name: "GitHub", icon: faGithub },
-        { name: "AWS", icon: faAws },
-        { name: "Figma", icon: faFigma }
-      ]
-    }
-  ];
-
   return (
-    <div className="skills-container">
-      <h2 className="section-title">Technical Skills</h2>
-      
-      <div className="skills-content">
-        {skillCategories.map((category, categoryIndex) => (
-          <div className="skill-category" key={categoryIndex}>
-            <h3>{category.category}</h3>
-            <div className="skills-grid">
-              {category.skills.map((skill, skillIndex) => (
-                <div className="skill-card" key={skillIndex}>
-                  <div className="skill-icon">
-                    {typeof skill.icon === 'string' ? (
-                      <img 
-                        src={skill.icon} 
-                        alt={skill.name}
-                        className="custom-icon"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                          e.target.setAttribute('data-fallback', 'true');
-                        }}
-                      />
-                    ) : Array.isArray(skill.icon) ? (
-                      <div className="combined-icons">
-                        {skill.icon.map((icon, i) => (
-                          <FontAwesomeIcon key={i} icon={icon} />
-                        ))}
-                      </div>
-                    ) : (
-                      <FontAwesomeIcon icon={skill.icon} />
-                    )}
-                    <span className="fallback-text">{skill.name}</span>
-                  </div>
-                  <h4 className="skill-name">{skill.name}</h4>
-                </div>
-              ))}
+    <div className="light-section scanlines">
+      <div className="container">
+        <div className="section-header-light">
+          <h2 className="section-title-lg">TECHNICAL SKILLS</h2>
+          <span className="section-code">SEC. 04 // CAPABILITY MATRIX</span>
+        </div>
+
+        <div className="skills-matrix">
+          {SKILL_CATEGORIES.map((group) => (
+            <div className="skill-col" key={group.index}>
+              <div className="skill-num">{group.index}</div>
+              <h3 className="skill-cat">{group.category}</h3>
+              <div className="skill-items">
+                {group.skills.map((skill) => (
+                  <span className="skill-pill" key={skill.name}>
+                    <span className="skill-pill-icon">{renderSkillIcon(skill)}</span>
+                    <span>{skill.name}</span>
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
+
+        <div className="halftone-footer-rule" aria-hidden="true">
+          <div className="halftone-dots" />
+          <span className="halftone-label">SPEC SHEET // VERIFIED STACK</span>
+        </div>
       </div>
     </div>
   );

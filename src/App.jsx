@@ -18,52 +18,67 @@ function MainContent() {
   const experienceRef = useRef(null);
   const contactRef = useRef(null);
 
+  const sectionRefs = {
+    home: homeRef,
+    about: aboutRef,
+    projects: projectsRef,
+    skills: skillsRef,
+    experience: experienceRef,
+    contact: contactRef,
+  };
+
   const scrollToSection = (elementRef) => {
-    elementRef.current.scrollIntoView({ behavior: 'smooth' });
+    elementRef?.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <div className="app">
-      <Navbar 
+      <Navbar
         scrollToSection={scrollToSection}
-        homeRef={homeRef}
-        aboutRef={aboutRef}
-        projectsRef={projectsRef}
-        skillsRef={skillsRef}
-        experienceRef={experienceRef}
-        contactRef={contactRef}
+        sectionRefs={sectionRefs}
       />
-      
-      <div className="content">
-        <section ref={homeRef} className="section" id="home">
+
+      <main className="content">
+        <section ref={homeRef} id="home">
           <Home />
         </section>
-        <section ref={aboutRef} className="section" id="about">
+
+        <div className="dither-strip" aria-hidden="true" />
+
+        <section ref={aboutRef} id="about">
           <About />
         </section>
-        <section ref={projectsRef} className="section" id="projects">
+
+        <div className="dither-strip" aria-hidden="true" />
+
+        <section ref={projectsRef} id="projects">
           <Projects />
         </section>
-        <section ref={skillsRef} className="section" id="skills">
+
+        <div className="dither-strip" aria-hidden="true" />
+
+        <section ref={skillsRef} id="skills">
           <Skills />
         </section>
-        <section ref={experienceRef} className="section" id="experience">
+
+        <div className="dither-strip" aria-hidden="true" />
+
+        <section ref={experienceRef} id="experience">
           <Experience />
         </section>
-        <section ref={contactRef} className="section" id="contact">
+
+        <section ref={contactRef} id="contact">
           <Contact />
         </section>
-      </div>
-      
-      <Footer />
+      </main>
+
+      <Footer scrollToSection={scrollToSection} sectionRefs={sectionRefs} />
     </div>
   );
 }
 
 function App() {
-  return (
-    <MainContent />
-  );
+  return <MainContent />;
 }
 
 export default App;

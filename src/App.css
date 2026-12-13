@@ -1,4 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+:root {
+  --bg-dark: #080a0c;
+  --bg-surface: #0f1317;
+  --bg-light: #e8ecef;
+  --accent: #00f5a0;
+  --accent-dim: rgba(0, 245, 160, 0.14);
+  --text-light: #eef2f6;
+  --text-muted-light: #7c8794;
+  --text-dark: #080a0c;
+  --text-muted-dark: #454f5b;
+  --border-dark: #1e242b;
+  --border-light: #c5cdd4;
+
+  --font-display: 'Anton', Impact, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
 
 * {
   margin: 0;
@@ -6,22 +22,143 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #fff;
-  color: #000;
-  line-height: 1.7;
-  font-size: 16px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+html {
+  scroll-behavior: smooth;
 }
 
-.section-title {
-  font-family: 'Playfair Display', serif;
-  text-align: center;
-  font-size: 3rem;
-  margin-bottom: 4rem;
-  color: #000;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  line-height: 1.65;
+  font-size: 16px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.app {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+/* Subtle tactile scanline texture on light editorial bands */
+.scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(8, 10, 12, 0.045) 0px,
+    rgba(8, 10, 12, 0.045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Dithered checkerboard transition band */
+.dither-strip {
+  height: 16px;
+  width: 100%;
+  background-color: var(--bg-dark);
+  background-image:
+    linear-gradient(45deg, var(--bg-light) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--bg-light) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--bg-light) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--bg-light) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+}
+
+.dark-section {
+  background: var(--bg-dark);
+  color: var(--text-light);
+  padding: 4.5rem 0;
+}
+
+.light-section {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  padding: 4.5rem 0;
+}
+
+.section-header-dark,
+.section-header-light {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 1rem;
+  margin-bottom: 3rem;
+  gap: 1rem;
+}
+
+.section-header-dark {
+  border-bottom: 2px solid var(--text-light);
+}
+
+.section-header-light {
+  border-bottom: 3px solid var(--text-dark);
+}
+
+.section-title-lg {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.section-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.section-header-dark .section-code {
+  color: var(--text-muted-light);
+}
+
+.section-header-light .section-code {
+  color: var(--text-muted-dark);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--accent);
+  color: var(--bg-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.95rem 1.75rem;
+  border: 1.5px solid var(--accent);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .section-header-dark,
+  .section-header-light {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
