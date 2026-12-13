@@ -38,8 +38,7 @@ const Home = ({ onOpenShell, onExploreProjects, externalGlitchPulse = 0 }) => {
     };
   }, []);
 
-  const triggerGlitch = () => {
-    setGlitchPulse((n) => n + 1);
+  const triggerTitleBurst = () => {
     setIsBursting(false);
     window.requestAnimationFrame(() => {
       setIsBursting(true);
@@ -50,6 +49,11 @@ const Home = ({ onOpenShell, onExploreProjects, externalGlitchPulse = 0 }) => {
         setIsBursting(false);
       }, 380);
     });
+  };
+
+  const triggerGlitch = () => {
+    setGlitchPulse((n) => n + 1);
+    triggerTitleBurst();
   };
 
   return (
@@ -65,6 +69,7 @@ const Home = ({ onOpenShell, onExploreProjects, externalGlitchPulse = 0 }) => {
             <h1
               className={`hero-title glitch-text ${isBursting ? 'glitch-trigger' : ''}`}
               data-glitch="HELLO, I'M JAYASURYA"
+              onMouseEnter={triggerGlitch}
             >
               HELLO, I&apos;M
               <span className="sub-line">JAYASURYA</span>
@@ -103,9 +108,6 @@ const Home = ({ onOpenShell, onExploreProjects, externalGlitchPulse = 0 }) => {
               >
                 {exploreLabel}
               </a>
-              <button type="button" className="btn-outline" onClick={triggerGlitch}>
-                Ping Signal
-              </button>
             </div>
 
             <div className="hero-telemetry-bar">
@@ -122,7 +124,7 @@ const Home = ({ onOpenShell, onExploreProjects, externalGlitchPulse = 0 }) => {
           </div>
 
           <div data-reveal="" data-delay="1">
-            <CyberMonitor glitchPulse={glitchPulse} onSignalPing={triggerGlitch} />
+            <CyberMonitor glitchPulse={glitchPulse} onSignalPing={triggerTitleBurst} />
           </div>
         </div>
       </div>

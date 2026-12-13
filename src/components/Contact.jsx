@@ -9,7 +9,7 @@ if (import.meta.env.VITE_EMAIL_PUBLIC_KEY) {
 const SOCIAL_LINKS = [
   { label: 'GitHub', href: 'https://github.com/jayasurya0007' },
   { label: 'LinkedIn', href: 'https://linkedin.com/in/jayasurya-rajaraman-2674a9253/' },
-  { label: 'X', href: 'https://x.com/jayasurya_0007' },
+  { label: 'X', href: 'https://x.com/_jayasurya_r' },
 ];
 
 const Contact = () => {
@@ -84,20 +84,6 @@ const Contact = () => {
                   onClick={() => handleCopy('email', 'jayasuryar849@gmail.com')}
                 >
                   {copiedField === 'email' ? '[COPIED]' : '[COPY]'}
-                </button>
-              </div>
-            </div>
-
-            <div className="contact-row">
-              <span>Phone</span>
-              <div className="copy-line">
-                <span>+91 93617 57397</span>
-                <button
-                  type="button"
-                  className="copy-btn"
-                  onClick={() => handleCopy('phone', '+91 93617 57397')}
-                >
-                  {copiedField === 'phone' ? '[COPIED]' : '[COPY]'}
                 </button>
               </div>
             </div>

@@ -394,6 +394,13 @@ const CyberMonitor = ({ glitchPulse = 0, onSignalPing }) => {
     );
   };
 
+  const handleMouseEnter = () => {
+    shockwavesRef.current.push({ r: 4, alpha: 1, color: '#00ff66' });
+    if (onSignalPing) {
+      onSignalPing();
+    }
+  };
+
   const handleClick = () => {
     shockwavesRef.current.push({ r: 6, alpha: 1, color: '#00e5ff' });
     if (onSignalPing) {
@@ -426,6 +433,7 @@ const CyberMonitor = ({ glitchPulse = 0, onSignalPing }) => {
         className="term-canvas-wrap"
         role="button"
         tabIndex={0}
+        onMouseEnter={handleMouseEnter}
         onMouseMove={handlePointerMove}
         onMouseLeave={() => {
           pointerRef.current.active = false;
@@ -437,15 +445,15 @@ const CyberMonitor = ({ glitchPulse = 0, onSignalPing }) => {
             handleClick();
           }
         }}
-        title="Move cursor to steer · Click to emit signal pulse"
-        aria-label="Interactive hacker telemetry monitor. Click to emit signal pulse."
+        title="Hover or click to emit signal pulse · Move cursor to steer"
+        aria-label="Interactive hacker telemetry monitor. Hover or click to emit signal pulse."
       >
         <canvas ref={canvasRef} className="hack-canvas" />
       </div>
 
       <div className="term-footer">
         <span>{hoverCoords}</span>
-        <span>CLICK FRAME TO PING SIGNAL</span>
+        <span>HOVER FRAME TO PING SIGNAL</span>
       </div>
     </div>
   );

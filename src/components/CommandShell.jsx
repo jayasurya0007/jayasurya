@@ -138,7 +138,7 @@ const CommandShell = ({ isOpen, onClose, onNavigate, onTriggerGlitch }) => {
       appendOutput(rawCmd, [
         'LOCATION: Chennai, Tamilnadu',
         'EMAIL:    jayasuryar849@gmail.com',
-        'PHONE:    +91 93617 57397',
+        'X:        https://x.com/_jayasurya_r',
         '-> Navigating to #contact...',
       ]);
       onNavigate('contact');
