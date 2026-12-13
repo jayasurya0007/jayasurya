@@ -1,8 +1,31 @@
+.timeline-trace {
+  position: relative;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--border-bright);
+  margin-bottom: 1.5rem;
+}
+
 .exp-card {
+  position: relative;
   background: var(--bg-panel);
   border: 1px solid var(--border);
   padding: 1.75rem;
-  margin-bottom: 1.25rem;
+  transition: border-color 0.2s ease;
+}
+
+.exp-card:hover {
+  border-color: var(--phosphor);
+}
+
+.timeline-node {
+  position: absolute;
+  left: -1.9rem;
+  top: 2rem;
+  width: 11px;
+  height: 11px;
+  background: var(--phosphor);
+  border: 2px solid var(--bg-void);
+  box-shadow: 0 0 10px var(--phosphor);
 }
 
 .exp-header {
@@ -10,7 +33,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.55rem;
 }
 
 .exp-header h3 {

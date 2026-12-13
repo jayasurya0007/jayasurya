@@ -10,9 +10,11 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-const Navbar = ({ scrollToSection, sectionRefs }) => {
+const Navbar = ({ scrollToSection, sectionRefs, onOpenShell }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
+  const [hexAddr, setHexAddr] = useState('0x0000');
 
   useEffect(() => {
     const handleResize = () => {
@@ -22,16 +24,23 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
     };
 
     const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      setScrollPct(ratio * 100);
+      setHexAddr(`0x${Math.round(ratio * 65535).toString(16).toUpperCase().padStart(4, '0')}`);
+
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const { id } = NAV_ITEMS[i];
         const el = sectionRefs[id]?.current;
-        if (el && window.scrollY >= el.offsetTop - 120) {
+        if (el && scrollTop >= el.offsetTop - 130) {
           setActiveSection(id);
           break;
         }
       }
     };
 
+    handleScroll();
     window.addEventListener('resize', handleResize);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => {
@@ -48,39 +57,56 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
 
   return (
     <nav className="topbar">
+      <div className="scroll-laser" style={{ width: `${scrollPct}%` }} aria-hidden="true" />
       <div className="wrap topbar-inner">
-        <span className="prompt-brand">
-          root@<span>jayasurya</span>:~#
-        </span>
+        <div className="topbar-left">
+          <span className="prompt-brand">
+            root@<span>jayasurya</span>:~#
+          </span>
+          <span className="hex-addr" title="Scroll memory offset">
+            MEM:{hexAddr}
+          </span>
+        </div>
 
-        <button
-          type="button"
-          className={`mobile-menu-btn ${isMenuOpen ? 'active' : ''}`}
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-          aria-label="Toggle Menu"
-          aria-expanded={isMenuOpen}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className="topbar-right">
+          <ul className={`nav-list ${isMenuOpen ? 'active' : ''}`}>
+            {NAV_ITEMS.map(({ id, label }) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  className={activeSection === id ? 'active' : ''}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(id);
+                  }}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
 
-        <ul className={`nav-list ${isMenuOpen ? 'active' : ''}`}>
-          {NAV_ITEMS.map(({ id, label }) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                className={activeSection === id ? 'active' : ''}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(id);
-                }}
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
+          <button
+            type="button"
+            className="shell-trigger-btn"
+            onClick={onOpenShell}
+            title="Open interactive terminal (Ctrl+K or `)"
+          >
+            &gt;_ SHELL
+          </button>
+
+          <button
+            type="button"
+            className={`mobile-menu-btn ${isMenuOpen ? 'active' : ''}`}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+            aria-expanded={isMenuOpen}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </nav>
   );

@@ -39,7 +39,16 @@ const Footer = ({ scrollToSection, sectionRefs }) => {
           </ul>
         </div>
 
-        <div>&copy; {currentYear} Jayasurya R. All Rights Reserved.</div>
+        <div className="foot-bottom">
+          <span>&copy; {currentYear} Jayasurya R. All Rights Reserved.</span>
+          <button
+            type="button"
+            className="foot-top-btn"
+            onClick={() => scrollToSection?.(sectionRefs?.home)}
+          >
+            cd ~ ↑
+          </button>
+        </div>
       </div>
     </footer>
   );

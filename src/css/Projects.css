@@ -1,3 +1,32 @@
+.proj-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.proj-filter-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  color: var(--fg-dim);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.proj-filter-btn:hover {
+  color: var(--fg-primary);
+  border-color: var(--fg-dim);
+}
+
+.proj-filter-btn.active {
+  background: rgba(0, 255, 102, 0.12);
+  border-color: var(--phosphor);
+  color: var(--phosphor);
+}
+
 .proj-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -5,6 +34,8 @@
 }
 
 .proj-card {
+  --mx: 50%;
+  --my: 50%;
   background: var(--bg-panel);
   border: 1px solid var(--border);
   padding: 1.75rem;
@@ -12,12 +43,32 @@
   flex-direction: column;
   justify-content: space-between;
   position: relative;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-expo);
+}
+
+/* Mouse-tracking spotlight */
+.proj-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(0, 255, 102, 0.08),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.proj-card:hover::before {
+  opacity: 1;
 }
 
 .proj-card:hover {
   border-color: var(--phosphor);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .proj-card:hover .proj-name {
@@ -58,7 +109,22 @@
   font-size: 14px;
   line-height: 1.62;
   color: var(--fg-dim);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
+}
+
+.proj-inspect-box {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--fg-primary);
+  background: var(--bg-void);
+  border-left: 2px solid var(--glitch-cyan);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.proj-inspect-box span {
+  color: var(--glitch-cyan);
 }
 
 .stack-tags {
@@ -79,11 +145,15 @@
 
 .proj-links {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
   font-family: var(--font-mono);
   font-size: 11px;
   border-top: 1px solid var(--border);
   padding-top: 1rem;
+  position: relative;
+  z-index: 1;
 }
 
 .proj-links a {
@@ -94,6 +164,23 @@
 .proj-links a:hover {
   color: var(--glitch-cyan);
   text-decoration: underline;
+}
+
+.proj-inspect-btn {
+  margin-left: auto;
+  background: none;
+  border: 1px solid var(--border-bright);
+  color: var(--fg-dim);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.proj-inspect-btn:hover {
+  border-color: var(--glitch-cyan);
+  color: var(--glitch-cyan);
 }
 
 @media (max-width: 920px) {

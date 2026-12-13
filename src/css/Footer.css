@@ -39,3 +39,27 @@
 .foot-nav a:hover {
   color: var(--phosphor);
 }
+
+.foot-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.foot-top-btn {
+  background: var(--bg-void);
+  border: 1px solid var(--border-bright);
+  color: var(--phosphor);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+
+.foot-top-btn:hover {
+  border-color: var(--phosphor);
+}

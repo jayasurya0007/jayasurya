@@ -25,12 +25,36 @@
   margin-bottom: 0;
 }
 
-.contact-row span {
+.contact-row > span {
   display: block;
   font-size: 10px;
   color: var(--fg-dim);
   text-transform: uppercase;
   margin-bottom: 3px;
+}
+
+.copy-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.copy-btn {
+  background: none;
+  border: 1px solid var(--border-bright);
+  color: var(--glitch-cyan);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 2px 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--phosphor);
+  color: var(--phosphor);
 }
 
 .social-links {
@@ -46,6 +70,7 @@
   color: var(--fg-primary);
   text-decoration: none;
   font-size: 11px;
+  transition: all 0.15s ease;
 }
 
 .social-links a:hover {
@@ -66,11 +91,13 @@
   font-family: var(--font-mono);
   font-size: 12px;
   padding: 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .hack-input:focus {
   outline: none;
   border-color: var(--phosphor);
+  box-shadow: 0 0 0 2px rgba(0, 255, 102, 0.12);
 }
 
 textarea.hack-input {

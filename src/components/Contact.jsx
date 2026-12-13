@@ -21,10 +21,17 @@ const Contact = () => {
     message: '',
   });
   const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
+  const [copiedField, setCopiedField] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCopy = (field, value) => {
+    navigator.clipboard?.writeText(value);
+    setCopiedField(field);
+    window.setTimeout(() => setCopiedField(''), 1800);
   };
 
   const handleSubmit = (e) => {
@@ -41,11 +48,11 @@ const Contact = () => {
         () => {
           setStatus('success');
           setFormData({ name: '', email: '', subject: '', message: '' });
-          setTimeout(() => setStatus('idle'), 5000);
+          window.setTimeout(() => setStatus('idle'), 5000);
         },
         () => {
           setStatus('error');
-          setTimeout(() => setStatus('idle'), 5000);
+          window.setTimeout(() => setStatus('idle'), 5000);
         }
       );
   };
@@ -53,7 +60,7 @@ const Contact = () => {
   return (
     <div className="sec contact-sec">
       <div className="wrap">
-        <div className="sec-head">
+        <div className="sec-head" data-reveal="">
           <h2 className="sec-title glitch-text" data-glitch="Get In Touch">
             Get In Touch
           </h2>
@@ -61,19 +68,40 @@ const Contact = () => {
         </div>
 
         <div className="contact-grid">
-          <div className="contact-panel">
+          <div className="contact-panel" data-reveal="" data-delay="1">
             <div className="contact-row">
               <span>Location</span>
-              Chennai, Tamilnadu
+              <div>Chennai, Tamilnadu</div>
             </div>
+
             <div className="contact-row">
               <span>Email</span>
-              jayasuryar849@gmail.com
+              <div className="copy-line">
+                <span>jayasuryar849@gmail.com</span>
+                <button
+                  type="button"
+                  className="copy-btn"
+                  onClick={() => handleCopy('email', 'jayasuryar849@gmail.com')}
+                >
+                  {copiedField === 'email' ? '[COPIED]' : '[COPY]'}
+                </button>
+              </div>
             </div>
+
             <div className="contact-row">
               <span>Phone</span>
-              +91 93617 57397
+              <div className="copy-line">
+                <span>+91 93617 57397</span>
+                <button
+                  type="button"
+                  className="copy-btn"
+                  onClick={() => handleCopy('phone', '+91 93617 57397')}
+                >
+                  {copiedField === 'phone' ? '[COPIED]' : '[COPY]'}
+                </button>
+              </div>
             </div>
+
             <div className="contact-row follow-row">
               <span>Follow Me</span>
               <div className="social-links">
@@ -91,7 +119,13 @@ const Contact = () => {
             </div>
           </div>
 
-          <form className="hack-form" ref={form} onSubmit={handleSubmit}>
+          <form
+            className="hack-form"
+            ref={form}
+            onSubmit={handleSubmit}
+            data-reveal=""
+            data-delay="2"
+          >
             <input
               type="text"
               name="name"
@@ -128,16 +162,16 @@ const Contact = () => {
               required
             />
             <button type="submit" className="btn-hack submit-hack" disabled={status === 'sending'}>
-              {status === 'sending' ? 'Transmitting...' : 'Send Message'}
+              {status === 'sending' ? '[ENCRYPTING & SENDING...]' : 'Send Message'}
             </button>
             {status === 'success' && (
               <div className="ack-msg" role="status">
-                Your message has been sent successfully!
+                [200 OK] Your message has been sent successfully!
               </div>
             )}
             {status === 'error' && (
               <div className="ack-msg err" role="alert">
-                Transmission failed. Check EmailJS configuration or send directly via email.
+                [ERR] Transmission failed. Check EmailJS configuration or send directly via email.
               </div>
             )}
           </form>

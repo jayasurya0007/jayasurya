@@ -30,31 +30,34 @@ const Experience = () => {
   return (
     <div className="sec">
       <div className="wrap">
-        <div className="sec-head">
+        <div className="sec-head" data-reveal="">
           <h2 className="sec-title glitch-text" data-glitch="Work Experience">
             Work Experience
           </h2>
           <span className="sec-cmd">$ history | grep intern</span>
         </div>
 
-        {EXPERIENCES.map((exp) => (
-          <article className="exp-card" key={exp.id}>
-            <div className="exp-header">
-              <h3>{exp.role}</h3>
-              <span className="exp-period">{exp.duration}</span>
-            </div>
-            <div className="exp-company">{exp.company}</div>
-            <p>{exp.description}</p>
-            <div className="resp-label">Key Responsibilities:</div>
-            <ul>
-              {exp.responsibilities.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        <div className="timeline-trace" data-reveal="" data-delay="1">
+          {EXPERIENCES.map((exp) => (
+            <article className="exp-card" key={exp.id}>
+              <span className="timeline-node" aria-hidden="true" />
+              <div className="exp-header">
+                <h3>{exp.role}</h3>
+                <span className="exp-period">{exp.duration}</span>
+              </div>
+              <div className="exp-company">{exp.company}</div>
+              <p>{exp.description}</p>
+              <div className="resp-label">Key Responsibilities:</div>
+              <ul>
+                {exp.responsibilities.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
 
-        <div className="blog-strip-wrap">
+        <div className="blog-strip-wrap" data-reveal="" data-delay="2">
           <div className="blog-strip">
             <div>
               <small>LOG_01 // {FEATURED_STORY.date}</small>
