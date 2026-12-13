@@ -33,10 +33,7 @@ function MainContent() {
 
   return (
     <div className="app">
-      <Navbar
-        scrollToSection={scrollToSection}
-        sectionRefs={sectionRefs}
-      />
+      <Navbar scrollToSection={scrollToSection} sectionRefs={sectionRefs} />
 
       <main className="content">
         <section ref={homeRef} id="home">

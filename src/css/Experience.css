@@ -1,165 +1,109 @@
-.experience-section {
-  padding-bottom: 2.5rem;
+.exp-band {
+  padding-bottom: 2.25rem;
 }
 
-.experience-timeline {
-  display: grid;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.exp-row {
-  display: grid;
-  grid-template-columns: 0.35fr 0.65fr;
-  gap: 2rem;
-  padding: 2rem;
+.exp-box {
   border: 1px solid var(--border-dark);
   background: var(--bg-surface);
-  transition: border-color 0.25s ease;
+  padding: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
-.exp-row:hover {
-  border-color: var(--accent);
+.exp-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
-.exp-code {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--text-muted-light);
-  margin-bottom: 0.5rem;
-}
-
-.exp-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.1em;
+.exp-top h3 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
 .exp-company {
   font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-light);
-  margin-top: 0.45rem;
-}
-
-.exp-role {
-  font-family: var(--font-display);
-  font-size: 2.2rem;
-  font-weight: 400;
-  line-height: 1;
-  text-transform: uppercase;
-  margin-bottom: 0.9rem;
-}
-
-.exp-desc {
+  font-size: 12px;
   color: var(--text-muted-light);
-  font-size: 14px;
-  line-height: 1.65;
-  margin-bottom: 1.25rem;
 }
 
-.exp-resp-title {
+.exp-date {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  color: var(--text-light);
-  margin-bottom: 0.65rem;
-}
-
-.exp-list {
-  list-style: none;
-  display: grid;
-  gap: 0.5rem;
-  color: var(--text-muted-light);
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.exp-list li {
-  position: relative;
-  padding-left: 1.15rem;
-}
-
-.exp-list li::before {
-  content: '■';
-  position: absolute;
-  left: 0;
-  top: 0;
+  font-size: 11px;
   color: var(--accent);
-  font-size: 9px;
 }
 
-.blog-dispatch {
+.exp-box p {
+  font-size: 14px;
+  color: var(--text-muted-light);
+  line-height: 1.6;
+  margin-bottom: 0.85rem;
+}
+
+.exp-resp-heading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 0.35rem;
+}
+
+.exp-box ul {
+  padding-left: 1.2rem;
+  font-size: 13px;
+  color: var(--text-muted-light);
+  line-height: 1.65;
+}
+
+.blog-link-wrap {
   border: 1px solid var(--border-dark);
-  background: var(--bg-surface);
 }
 
-.blog-banner {
+.blog-link-row {
+  padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.25rem 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
   gap: 1rem;
 }
 
-.dispatch-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.1em;
+.blog-meta {
   display: block;
+  color: var(--text-muted-light);
+  font-size: 10px;
+  margin-bottom: 2px;
 }
 
-.dispatch-title {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--text-light);
-  margin-top: 4px;
-}
-
-.dispatch-toggle {
+.blog-toggle-btn {
   background: none;
   border: none;
-  border-bottom: 1px solid var(--accent);
-  color: var(--text-light);
+  color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  padding-bottom: 2px;
+  font-size: 12px;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 0.2s ease;
 }
 
-.dispatch-toggle:hover {
-  color: var(--accent);
-}
-
-.dispatch-drawer {
-  padding: 1.25rem 1.75rem 1.5rem;
+.blog-drawer {
+  padding: 1rem 1.5rem 1.25rem;
   border-top: 1px solid var(--border-dark);
-  font-size: 14px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--text-muted-light);
 }
 
-.dispatch-author {
-  margin-top: 0.75rem;
+.blog-author {
+  margin-top: 0.6rem;
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-light);
 }
 
-@media (max-width: 960px) {
-  .exp-row {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .blog-banner {
+@media (max-width: 640px) {
+  .blog-link-row {
     flex-direction: column;
     align-items: flex-start;
   }

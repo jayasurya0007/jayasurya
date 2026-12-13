@@ -16,7 +16,7 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth > 900) {
         setIsMenuOpen(false);
       }
     };
@@ -25,7 +25,7 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const { id } = NAV_ITEMS[i];
         const el = sectionRefs[id]?.current;
-        if (el && window.scrollY >= el.offsetTop - 140) {
+        if (el && window.scrollY >= el.offsetTop - 120) {
           setActiveSection(id);
           break;
         }
@@ -57,8 +57,8 @@ const Navbar = ({ scrollToSection, sectionRefs }) => {
             handleNavClick('home');
           }}
         >
-          <span className="live-dot" aria-hidden="true" />
-          <span>JAYASURYA // PORTFOLIO</span>
+          <span className="dot" aria-hidden="true" />
+          <span>Portfolio</span>
         </a>
 
         <button

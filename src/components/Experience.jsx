@@ -4,8 +4,7 @@ import '../css/Experience.css';
 const EXPERIENCES = [
   {
     id: 1,
-    code: 'EXP // 01',
-    role: 'AI / ML Intern',
+    role: 'AI/ML Intern',
     company: 'Innovate Intern',
     duration: 'March 2024 – May 2024',
     description:
@@ -17,8 +16,7 @@ const EXPERIENCES = [
   },
 ];
 
-const FEATURED_DISPATCH = {
-  code: 'LATEST STORY',
+const FEATURED_STORY = {
   date: '2025-03-07 – 2025-03-09',
   title: 'Design Spark Challenge: A Journey Beyond Code',
   excerpt:
@@ -27,61 +25,56 @@ const FEATURED_DISPATCH = {
 };
 
 const Experience = () => {
-  const [dispatchOpen, setDispatchOpen] = useState(false);
+  const [storyOpen, setStoryOpen] = useState(false);
 
   return (
-    <div className="dark-section experience-section">
+    <div className="dark-band exp-band">
       <div className="container">
-        <div className="section-header-dark">
-          <h2 className="section-title-lg">WORK EXPERIENCE</h2>
-          <span className="section-code">SEC. 05 // FIELD LOG</span>
+        <div className="band-head-dark">
+          <h2 className="band-title">Work Experience</h2>
+          <span className="band-note">04 / EXPERIENCE</span>
         </div>
 
-        <div className="experience-timeline">
-          {EXPERIENCES.map((exp) => (
-            <article className="exp-row" key={exp.id}>
+        {EXPERIENCES.map((exp) => (
+          <article className="exp-box" key={exp.id}>
+            <div className="exp-top">
               <div>
-                <div className="exp-code">{exp.code}</div>
-                <div className="exp-meta">{exp.duration}</div>
+                <h3>{exp.role}</h3>
                 <div className="exp-company">{exp.company}</div>
               </div>
+              <div className="exp-date">{exp.duration}</div>
+            </div>
 
-              <div>
-                <h3 className="exp-role">{exp.role}</h3>
-                <p className="exp-desc">{exp.description}</p>
-                <div className="exp-resp-title">KEY RESPONSIBILITIES</div>
-                <ul className="exp-list">
-                  {exp.responsibilities.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
-        </div>
+            <p>{exp.description}</p>
+            <div className="exp-resp-heading">Key Responsibilities:</div>
+            <ul>
+              {exp.responsibilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
 
-        <div className="blog-dispatch">
-          <div className="blog-banner">
+        <div className="blog-link-wrap">
+          <div className="blog-link-row">
             <div>
-              <span className="dispatch-meta">
-                {FEATURED_DISPATCH.code} • {FEATURED_DISPATCH.date}
-              </span>
-              <div className="dispatch-title">{FEATURED_DISPATCH.title}</div>
+              <span className="blog-meta">BLOG · {FEATURED_STORY.date}</span>
+              <div>{FEATURED_STORY.title}</div>
             </div>
             <button
               type="button"
-              className="dispatch-toggle"
-              onClick={() => setDispatchOpen((prev) => !prev)}
-              aria-expanded={dispatchOpen}
+              className="blog-toggle-btn"
+              onClick={() => setStoryOpen((prev) => !prev)}
+              aria-expanded={storyOpen}
             >
-              {dispatchOpen ? 'CLOSE ×' : 'READ MORE ↗'}
+              {storyOpen ? 'Close ×' : 'Read more →'}
             </button>
           </div>
 
-          {dispatchOpen && (
-            <div className="dispatch-drawer">
-              <p>{FEATURED_DISPATCH.excerpt}</p>
-              <div className="dispatch-author">— {FEATURED_DISPATCH.author}</div>
+          {storyOpen && (
+            <div className="blog-drawer">
+              <p>{FEATURED_STORY.excerpt}</p>
+              <div className="blog-author">— {FEATURED_STORY.author}</div>
             </div>
           )}
         </div>

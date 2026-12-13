@@ -45,7 +45,7 @@ function project([x, y, z], ax, ay, scale) {
 }
 
 /**
- * Animated rotating 3D tesseract (nested cube) on a 200x150 pixelated canvas.
+ * Calm rotating 3D tesseract (nested cube) on a 200x150 pixelated canvas.
  */
 const DitherCanvas = () => {
   const canvasRef = useRef(null);
@@ -64,10 +64,9 @@ const DitherCanvas = () => {
     let rafId = 0;
 
     const draw = () => {
-      ctx.fillStyle = '#080a0c';
+      ctx.fillStyle = '#090b0d';
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle background dot grid
       ctx.fillStyle = '#1e252c';
       for (let y = 4; y < H; y += 6) {
         for (let x = 4; x < W; x += 6) {
@@ -78,7 +77,6 @@ const DitherCanvas = () => {
       const outerPts = VERTS.map((v) => project(v, t * 0.6, t, 34));
       const innerPts = VERTS.map((v) => project(v, -t * 0.8, t * 1.2, 16));
 
-      // Diagonal struts connecting inner & outer cubes
       ctx.strokeStyle = '#334155';
       ctx.lineWidth = 1;
       for (let i = 0; i < 8; i++) {
@@ -88,7 +86,6 @@ const DitherCanvas = () => {
         ctx.stroke();
       }
 
-      // Outer cube (ice white)
       ctx.strokeStyle = '#eef2f6';
       ctx.lineWidth = 1.5;
       for (const [a, b] of EDGES) {
@@ -98,7 +95,6 @@ const DitherCanvas = () => {
         ctx.stroke();
       }
 
-      // Inner core cube (cyber-mint)
       ctx.strokeStyle = '#00f5a0';
       ctx.lineWidth = 1.5;
       for (const [a, b] of EDGES) {
@@ -108,7 +104,6 @@ const DitherCanvas = () => {
         ctx.stroke();
       }
 
-      // Crisp corner node squares
       ctx.fillStyle = '#eef2f6';
       for (const [px, py] of outerPts) {
         ctx.fillRect(px - 1.5, py - 1.5, 3, 3);
@@ -123,16 +118,16 @@ const DitherCanvas = () => {
   }, []);
 
   return (
-    <div className="dither-viewport">
+    <div className="canvas-box">
       <canvas
         ref={canvasRef}
         className="dither-canvas"
-        aria-label="Animated 3D rotating tesseract wireframe"
+        aria-label="Rotating 3D tesseract wireframe"
       />
-      <div className="reticle-overlay" aria-hidden="true">
-        <div className="reticle-h" />
-        <div className="reticle-box" />
-        <div className="reticle-tag">SYS.01 // FULL STACK &amp; WEB3</div>
+      <div className="h-line" aria-hidden="true" />
+      <div className="box-reticle" aria-hidden="true" />
+      <div className="canvas-tag" aria-hidden="true">
+        SYS.01 // FULL STACK &amp; WEB3
       </div>
     </div>
   );

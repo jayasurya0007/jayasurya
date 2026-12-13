@@ -3,7 +3,7 @@ import '../css/Projects.css';
 const PROJECT_LIST = [
   {
     id: 1,
-    code: 'PRJ // 01',
+    index: '01',
     category: 'AI + BLOCKCHAIN',
     title: 'Twin AI',
     description:
@@ -14,8 +14,8 @@ const PROJECT_LIST = [
   },
   {
     id: 2,
-    code: 'PRJ // 02',
-    category: 'NFT VERIFICATION',
+    index: '02',
+    category: 'WEB3 / NFT',
     title: 'Anti-Fake',
     description:
       'Anti-Fake is a blockchain-powered platform that enables institutions to issue verifiable academic certificates as NFTs, helping to eliminate fraud and streamline certificate verification processes.',
@@ -25,10 +25,9 @@ const PROJECT_LIST = [
   },
   {
     id: 3,
-    code: 'PRJ // 03',
-    category: 'EMERGENCY COORDINATION',
-    isAlert: true,
-    title: 'RESQ Platform',
+    index: '03',
+    category: 'MOBILE / REAL-TIME',
+    title: 'RESQ – Emergency Coordination Platform 🚨',
     description:
       'A real-time disaster response app built with React Native Expo. Connects citizens, NGOs, and government agencies with AI-driven disaster prediction, geolocation-based SOS alerts, and coordinated rescue dashboards.',
     tags: ['React Native (Expo)', 'Node.js', 'Express', 'MongoDB', 'WebSocket'],
@@ -37,9 +36,9 @@ const PROJECT_LIST = [
   },
   {
     id: 4,
-    code: 'PRJ // 04',
-    category: 'ENCRYPTED STREAMING',
-    title: 'StreamSyncJJ',
+    index: '04',
+    category: 'STREAMING / AWS',
+    title: 'StreamSyncJJ – Synchronized Live Streaming Platform',
     description:
       'A fully synchronized, encrypted live-streaming platform built for webinars, events, and broadcasts. Features real-time chat, seamless playback sync across viewers, and secure video delivery with AWS.',
     tags: [
@@ -59,40 +58,36 @@ const PROJECT_LIST = [
 
 const Projects = () => {
   return (
-    <div className="dark-section">
+    <div className="dark-band">
       <div className="container">
-        <div className="section-header-dark">
-          <h2 className="section-title-lg">MY PROJECTS</h2>
-          <span className="section-code">SEC. 03 // DEPLOYMENTS [04]</span>
+        <div className="band-head-dark">
+          <h2 className="band-title">My Projects</h2>
+          <span className="band-note">02 / SELECTED WORK</span>
         </div>
 
         <div className="projects-grid">
           {PROJECT_LIST.map((project) => (
-            <article className="project-card" key={project.id}>
+            <article className="card" key={project.id}>
               <div>
-                <div className="project-top">
-                  <span>{project.code}</span>
-                  <span className={project.isAlert ? 'badge-alert' : ''}>
-                    {project.category}
-                  </span>
+                <div className="card-index">
+                  <span>{project.index}</span>
+                  <span>{project.category}</span>
                 </div>
-                <h3 className="project-title">{project.title}</h3>
-                <p className="project-desc">{project.description}</p>
-                <div className="tag-list">
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="tags">
                   {project.tags.map((tag) => (
-                    <span className="tag" key={tag}>
-                      {tag}
-                    </span>
+                    <span key={tag}>{tag}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="project-links">
+              <div className="card-links">
                 <a href={project.link} target="_blank" rel="noopener noreferrer">
-                  View Project <span aria-hidden="true">↗</span>
+                  View Project
                 </a>
                 <a href={project.github} target="_blank" rel="noopener noreferrer">
-                  Source Code <span aria-hidden="true">↗</span>
+                  Source Code
                 </a>
               </div>
             </article>

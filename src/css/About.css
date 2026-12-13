@@ -1,64 +1,11 @@
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 3.5rem;
-  align-items: start;
-}
-
-.about-copy p {
+.about-text p {
   font-size: 16px;
-  line-height: 1.72;
-  color: var(--text-dark);
-  margin-bottom: 1.25rem;
-  max-width: 62ch;
-}
-
-.about-copy p:last-child {
-  margin-bottom: 0;
-}
-
-.about-spec-card {
-  border: 2px solid var(--text-dark);
-  padding: 1.5rem;
-  background: rgba(8, 10, 12, 0.03);
-}
-
-.about-spec-card h3 {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  line-height: 1.7;
+  max-width: 68ch;
   margin-bottom: 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1.5px solid var(--text-dark);
-}
-
-.spec-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  padding: 0.5rem 0;
-  border-bottom: 1px dashed var(--border-light);
-}
-
-.spec-row:last-child {
-  border-bottom: none;
-}
-
-.spec-row span {
-  color: var(--text-muted-dark);
-}
-
-.spec-row strong {
   color: var(--text-dark);
-  text-align: right;
 }
 
-@media (max-width: 960px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
+.about-text p:last-child {
+  margin-bottom: 0;
 }

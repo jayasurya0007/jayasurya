@@ -22,30 +22,24 @@ const Footer = ({ scrollToSection, sectionRefs }) => {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-top">
+        <div className="foot-row">
           <div>
-            <div className="footer-brand">JAYASURYA R</div>
-            <div className="footer-subtitle">FULL STACK DEVELOPER</div>
+            <div className="foot-name">Jayasurya R</div>
+            <div>Full Stack Developer</div>
           </div>
 
-          <div>
-            <div className="footer-links-label">QUICK LINKS</div>
-            <ul className="footer-links">
-              {FOOTER_LINKS.map(({ id, label }) => (
-                <li key={id}>
-                  <a href={`#${id}`} onClick={(e) => handleLinkClick(e, id)}>
-                    {label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          <ul className="foot-links">
+            {FOOTER_LINKS.map(({ id, label }) => (
+              <li key={id}>
+                <a href={`#${id}`} onClick={(e) => handleLinkClick(e, id)}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        <div className="footer-bottom">
-          <span>&copy; {currentYear} jayasuryar.xyz All Rights Reserved.</span>
-          <span>SYS.BUILD // {currentYear}</span>
-        </div>
+        <div>&copy; {currentYear} jayasuryar.xyz All Rights Reserved.</div>
       </div>
     </footer>
   );
